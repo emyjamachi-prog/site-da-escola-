@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EE João Vieira de Almeida - Landing Page</title>
+    
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/main.min.css' rel='stylesheet' />
+    
+    <style>
+        /* VARIÁVEIS CSS PARA O TEMA CLARO */
+        :root {
+            --bg-body: #f5f6fa;
+            --bg-card: #fff;
+            --bg-card-hover: #f5f6fa;
+            --bg-section-contrast: #e8eaf6; 
+            --color-text-primary: #222;
+            --color-text-secondary: #333;
+            --color-text-heading: #003366;
+            --color-text-complementary: #ff9900;
+            --color-border-card: rgba(0,0,0,0.08);
+            --color-shadow-card: rgba(0,0,0,0.08);
+        }
+
+        /* VARIÁVEIS CSS PARA O TEMA ESCURO */
+        .dark-mode {
+            --bg-body: #1a1a2e;
+            --bg-card: #2c2c44;
+            --bg-card-hover: #1a1a2e;
+            --bg-section-contrast: #22223b; 
+            --color-text-primary: #f0f0f0;
+            --color-text-secondary: #ccc;
+            --color-text-heading: #ff9900;
+            --color-text-complementary: #0055a5;
+            --color-border-card: rgba(255,255,255,0.1);
+            --color-shadow-card: rgba(255,255,255,0.05);
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: var(--bg-body);
+            color: var(--color-text-primary);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #003366;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 2px 0 16px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 32px 0 24px 0;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .sidebar nav {
+            width: 100%;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+        .sidebar ul li {
+            width: 100%;
+        }
+        .sidebar ul li a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 32px;
+            font-size: 1.1em;
+            transition: background 0.2s;
+        }
+        .sidebar ul li a:hover, .sidebar ul li.active > a {
+            background: #0055a5;
+        }
+        .sidebar .btns {
+            margin-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 80%;
+        }
+        .btn-futuro, .btn-biblioteca {
+            background: #ff9900;
+            color: #fff !important;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 0;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1em;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 4px 12px rgba(255,153,0,0.3);
+            display: block;
+        }
+        .btn-futuro:hover { background: #cc7a00; transform: translateY(-2px); }
+        .btn-biblioteca { 
+            background: #0055a5; 
+            box-shadow: 0 4px 12px rgba(0,85,165,0.3);
+        }
+        .btn-biblioteca:hover { background: #003366; transform: translateY(-2px); }
+
+        .dark-mode-toggle {
+            background: #f5f6fa;
+            color: #003366;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            margin-top: 24px;
+        }
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+        .dark-mode-toggle .material-icons {
+            font-size: 24px;
+        }
+        .dark-mode .dark-mode-toggle {
+            background: #2c2c44;
+            color: #ff9900;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+            transition: margin-left 0.3s;
+        }
+        .parallax-section {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .parallax-section.overlay::before {
+            content: "";
+            position: absolute;
+            top:0; left:0; right:0; bottom:0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        .parallax-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            text-align: center;
+            max-width: 700px;
+        }
+        .parallax-content h1 {
+            font-size: 3em;
+            margin-bottom: 0.3em;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+        .parallax-content p {
+            font-size: 1.4em;
+            margin-bottom: 1.5em;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .cards-section {
+            background: var(--bg-body);
+            padding: 60px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+        }
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--color-shadow-card);
+            padding: 32px 28px;
+            min-width: 260px;
+            max-width: 320px;
+            flex: 1 1 260px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease-in-out, background 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-5px);
+        }
+        
+        .card h3 { color: var(--color-text-heading); margin-top: 0; }
+        .card p { color: var(--color-text-secondary); }
+        
+        footer {
+            background: #003366;
+            color: #fff;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 0;
+        }
+        h2 {
+            color: var(--color-text-heading);
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 24px;
+            text-align: center;
+            border-bottom: 3px solid #ff9900;
+            display: inline-block;
+            padding-bottom: 8px;
+            margin: 0 auto 48px auto;
+        }
+        
+        /* Estilos da seção Quem Somos (Ajustado para Imagem Única) */
+        .quem-somos-section {
+            background: var(--bg-body);
+            padding: 60px 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .quem-somos-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 40px;
+            align-items: center; /* Alinha verticalmente no centro */
+        }
+        .quem-somos-texto {
+            flex: 1; /* Ocupa o espaço restante */
+            min-width: 300px;
+        }
+        .quem-somos-image-wrapper {
+            flex-shrink: 0; /* Não encolhe a imagem */
+            width: 100%; 
+            max-width: 500px; /* Limita a largura da imagem */
+            margin: 0 auto; /* Centraliza no modo coluna */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--color-shadow-card);
+        }
+        .quem-somos-image-wrapper img { 
+            width: 100%; 
+            height: auto; 
+            display: block; 
+            object-fit: cover;
+        }
+        
+        /* Garante que a imagem fique à direita do texto em telas grandes */
+        @media (min-width: 900px) {
+            .quem-somos-image-wrapper {
+                flex-basis: 400px; /* Dá um tamanho fixo para a imagem */
+                order: 2; /* Coloca a imagem à direita */
+                margin: 0;
+            }
+            .quem-somos-texto {
+                order: 1; /* Coloca o texto à esquerda */
+            }
+        }
+        
+        /* Estilo da seção Biblioteca Virtual (aprovada) e Outras Seções Card-based */
+        .biblioteca-section, .series-section {
+            background: var(--bg-section-contrast);
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .biblioteca-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px var(--color-shadow-card);
+            padding: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-top: 5px solid var(--color-text-heading);
+        }
+        .biblioteca-card:hover {
+            transform: translateY(-4px); /* Suaviza a animação de hover */
+            box-shadow: 0 8px 25px var(--color-shadow-card);
+        }
+        .biblioteca-card .material-icons {
+            font-size: 48px;
+            color: var(--color-text-complementary);
+            margin-bottom: 16px;
+        }
+        .biblioteca-card h3 {
+            color: var(--color-text-heading);
+            font-size: 1.6em;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        .biblioteca-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.95em;
+        }
+
+        /* ESTILO APRIMORADO PARA EQUIPE DE GESTÃO */
+        .equipe-gestao-section {
+            background: var(--bg-body);
+            padding: 60px 40px;
+        }
+        .equipe-gestao-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .equipe-gestao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .equipe-gestao-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--color-shadow-card);
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s, border 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--color-border-card);
+        }
+        .equipe-gestao-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.15);
+            border-color: #ff9900;
+        }
+        .equipe-gestao-card img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 16px;
+            border: 5px solid #003366;
+            transition: border-color 0.3s;
+        }
+        .dark-mode .equipe-gestao-card img {
+            border-color: #ff9900;
+        }
+        .equipe-gestao-card:hover img {
+            border-color: #ff9900;
+        }
+        .equipe-gestao-card h3 {
+            color: var(--color-text-heading);
+            font-size: 1.6em;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 4px;
+        }
+        .equipe-gestao-card p.cargo {
+            color: var(--color-text-complementary);
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        .equipe-gestao-card p.descricao {
+            color: var(--color-text-secondary);
+            font-size: 0.95em;
+        }
+        .equipe-gestao-card .contato-icon {
+            display: inline-block;
+            margin-top: 15px;
+            color: #0055a5;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .dark-mode .equipe-gestao-card .contato-icon {
+             color: #ff9900;
+        }
+        .equipe-gestao-card .contato-icon:hover {
+            color: #ff9900;
+        }
+
+        /* ESTILO APRIMORADO PARA SÉRIES OFERECIDAS (TIMELINE) */
+        .series-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            padding-top: 50px;
+            margin-top: 30px;
+        }
+        .timeline:before {
+            content: '';
+            position: absolute;
+            top: 65px;
+            left: 5%;
+            right: 5%;
+            height: 4px;
+            background-color: var(--color-text-heading);
+            z-index: 0;
+        }
+        .dark-mode .timeline:before {
+            background-color: var(--color-text-complementary);
+        }
+        .timeline-item {
+            flex: 1;
+            padding: 0 15px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .timeline-item .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-card);
+            border: 4px solid var(--color-text-heading);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            position: relative;
+            top: -40px;
+            box-shadow: 0 2px 10px var(--color-shadow-card);
+            transition: transform 0.3s;
+        }
+        .dark-mode .timeline-item .icon-wrapper {
+             border: 4px solid var(--color-text-complementary);
+        }
+
+        .timeline-item:hover .icon-wrapper {
+            transform: scale(1.1);
+            border-color: #ff9900;
+        }
+        .timeline-item .icon-wrapper .material-icons {
+            font-size: 32px;
+            color: var(--color-text-heading);
+        }
+        .dark-mode .timeline-item .icon-wrapper .material-icons {
+             color: #ff9900;
+        }
+
+        .timeline-item h3 {
+            color: var(--color-text-heading);
+            font-size: 1.6em;
+            margin-top: -30px;
+            margin-bottom: 10px;
+        }
+        .timeline-item p {
+            color: var(--color-text-secondary);
+            font-size: 1em;
+            margin-bottom: 0;
+        }
+        
+        /* ESTILOS PARA A SEÇÃO FALE CONOSCO (CONTATO) */
+        .contact-form-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--color-shadow-card);
+            padding: 40px;
+            max-width: 550px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact-form-card input, .contact-form-card textarea {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--color-border-card);
+            border-radius: 8px;
+            background: var(--bg-body);
+            color: var(--color-text-primary);
+            font-size: 1em;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .contact-form-card input:focus, .contact-form-card textarea:focus {
+            border-color: #003366;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.2);
+        }
+        .dark-mode .contact-form-card input:focus, .dark-mode .contact-form-card textarea:focus {
+            border-color: #ff9900;
+            box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.2);
+        }
+        .btn-enviar {
+            background: #003366;
+            color: #fff !important;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: background 0.2s;
+            width: 100%;
+        }
+        .btn-enviar:hover {
+            background: #0055a5;
+        }
+        .dark-mode .btn-enviar {
+            background: #ff9900;
+        }
+        .dark-mode .btn-enviar:hover {
+            background: #cc7a00;
+        }
+
+        /* 2. Efeito de Destaque para Transição Profissional */
+        @keyframes section-highlight {
+            0% { 
+                box-shadow: 0 0 20px var(--color-text-complementary);
+                transform: scale(1.005);
+            }
+            100% { 
+                box-shadow: none; 
+                transform: scale(1);
+            }
+        }
+        .highlight-section {
+            animation: section-highlight 1.5s ease-in-out forwards; /* 1.5 segundos de animação */
+        }
+
+        /* Responsividade geral */
+        @media (max-width: 900px) {
+            .main-content { margin-left: 0; }
+            .sidebar { position: static; width: 100vw; height: auto; flex-direction: row; justify-content: space-between; padding: 0 10px;}
+            .sidebar .logo { display: none; }
+            .sidebar nav, .sidebar .btns { flex-direction: row; gap: 8px; }
+            .sidebar ul { flex-direction: row; display: flex; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 8px;}
+            .sidebar ul li { flex-shrink: 0; }
+            .sidebar ul li a { padding: 12px 10px; font-size: 1em;}
+            .btn-futuro, .btn-biblioteca { padding: 10px 10px; font-size: 0.95em;}
+            .dark-mode-toggle { margin-top: 0; }
+            .cards-section { padding: 40px 5vw; }
+            /* Corrige layout "Quem Somos" para mobile (volta para coluna) */
+            .quem-somos-container { flex-direction: column; }
+            .quem-somos-image-wrapper { max-width: 100%; order: 2; }
+            .quem-somos-texto { order: 1; }
+
+            /* Responsividade da Timeline para Mobile */
+            .timeline {
+                flex-direction: column;
+                align-items: stretch;
+                padding-top: 0;
+            }
+            .timeline:before {
+                left: 20px;
+                top: 0;
+                bottom: 0;
+                width: 4px;
+                height: 100%;
+            }
+            .timeline-item {
+                padding: 30px 20px 30px 60px;
+                text-align: left;
+                border-left: none;
+            }
+            .timeline-item .icon-wrapper {
+                position: absolute;
+                top: 50%;
+                left: 0;
+                transform: translateY(-50%);
+                margin: 0;
+            }
+            .timeline-item h3 {
+                 margin-top: 0;
+            }
+        }
+        @media (max-width: 600px) {
+            .cards-section { flex-direction: column; gap: 18px; padding: 30px 2vw;}
+            .card { min-width: 0; max-width: 100%; }
+            .parallax-content h1 { font-size: 2em; }
+            .sidebar { flex-wrap: wrap; justify-content: center; gap: 10px;}
+            .sidebar nav { order: 3; width: 100%;}
+            .sidebar .btns { order: 2; margin-top: 0;}
+            .dark-mode-toggle { order: 1; }
+            .contact-form-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">EE João Vieira<br>de Almeida</div>
+        <nav>
+            <ul>
+                <li class="active"><a href="#home">Home</a></li>
+                <li><a href="#quem-somos">Quem somos</a></li>
+                <li><a href="#equipe-gestao">Equipe de Gestão</a></li>
+                <li><a href="#cursos-detalhada">Cursos</a></li>
+                <li><a href="#biblioteca-virtual">Biblioteca Virtual</a></li> 
+                <li><a href="#series-disponiveis">Séries</a></li>
+                <li><a href="#ensino">Ensino</a></li>
+                <li><a href="#gremio">Grêmio Estudantil</a></li>
+                <li><a href="#contato">Fale conosco</a></li>
+                <li><a href="#calendario-escolar">Calendário Escolar</a></li>
+            </ul>
+        </nav>
+        <div class="btns">
+            <a href="https://saladofuturo.educacao.sp.gov.br/escolha-de-perfil" target="_blank" class="btn-futuro">Sala do Futuro</a>
+        </div>
+        <button class="dark-mode-toggle" id="dark-mode-toggle">
+            <span class="material-icons">dark_mode</span>
+        </button>
+    </div>
+    <div class="main-content">
+        <section class="parallax-section overlay" id="home" style="background-image: url('joao vieira.jpeg');">
+            <div class="parallax-content">
+                <h1>Bem-vindo à Escola Estadual João Vieira de Almeida</h1>
+                <p>Conhecimento, inovação e cidadania para transformar o futuro.<br>Explore nossos cursos, biblioteca digital e participe da vida escolar!</p>
+            </div>
+        </section>
+
+        <section class="quem-somos-section" id="quem-somos">
+            <div class="quem-somos-container">
+                <div class="quem-somos-texto">
+                    <h2>Quem Somos</h2>
+                    <p>A Escola Estadual João Vieira de Almeida tem a missão de oferecer uma educação de excelência, formando cidadãos críticos, criativos e preparados para os desafios do século XXI. Nossa história é construída com dedicação e o compromisso de toda a comunidade escolar, focando no desenvolvimento integral dos alunos.</p>
+                    <p>Com um projeto pedagógico inovador, incentivamos o protagonismo estudantil, a participação da família e o uso de tecnologias para aprimorar o processo de aprendizagem.</p>
+                </div>
+                <div class="quem-somos-image-wrapper">
+                    <img src="sala Mayker.jpeg" alt="Alunos em aula prática com notebook">
+                </div>
+            </div>
+        </section>
+
+        <section class="equipe-gestao-section" id="equipe-gestao">
+            <div class="equipe-gestao-container">
+                <h2>Nossa Equipe de Gestão</h2>
+                <div class="equipe-gestao-grid">
+                    <div class="equipe-gestao-card">
+                        <img src="diretor.jpeg" alt="Diretor(a) Geral da Escola">
+                        <h3>Nome do(a) Diretor(a)</h3>
+                        <p class="cargo">Diretor(a) Geral</p>
+                        <p class="descricao">Liderança geral da escola, responsável pela visão estratégica e todas as operações administrativas e pedagógicas.</p>
+                        <span class="material-icons contato-icon">email</span>
+                    </div>
+                    <div class="equipe-gestao-card">
+                        <img src="sala do clodoaldo.jpeg" alt="Vice-Diretor(a) em ambiente de trabalho">
+                        <h3>Nome do(a) Vice-Diretor(a)</h3>
+                        <p class="cargo">Vice-Diretor(a)</p>
+                        <p class="descricao">Colabora com a direção na gestão diária, supervisionando projetos e auxiliando no bom funcionamento da escola.</p>
+                        <span class="material-icons contato-icon">phone</span>
+                    </div>
+                    <div class="equipe-gestao-card">
+                        <img src="sala do edimilson.jpeg" alt="Coordenador(a) Pedagógico(a) em ambiente de escritório">
+                        <h3>Nome do(a) Coordenador(a)</h3>
+                        <p class="cargo">Coordenador(a) Pedagógico(a)</p>
+                        <p class="descricao">Apoia professores e alunos, garantindo a qualidade do ensino e a implementação do projeto pedagógico da escola.</p>
+                        <span class="material-icons contato-icon">chat</span>
+                    </div>
+                    <div class="equipe-gestao-card">
+                        <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b112?auto=format&fit=crop&w=300&q=80" alt="Secretário(a) Escolar">
+                        <h3>Nome do(a) Secretário(a)</h3>
+                        <p class="cargo">Secretário(a) Escolar</p>
+                        <p class="descricao">Cuida da gestão de documentos, matrículas, transferências e registros acadêmicos, mantendo a organização da secretaria.</p>
+                        <span class="material-icons contato-icon">person</span>
+                    </div>
+                    <div class="equipe-gestao-card">
+                        <img src="https://images.unsplash.com/photo-1507679799912-32b719488a0b?auto=format&fit=crop&w=300&q=80" alt="Orientador(a) Educacional">
+                        <h3>Nome do(a) Orientador(a)</h3>
+                        <p class="cargo">Orientador(a) Educacional</p>
+                        <p class="descricao">Oferece suporte psicopedagógico, auxiliando no desenvolvimento pessoal e acadêmico dos estudantes.</p>
+                        <span class="material-icons contato-icon">people_alt</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="parallax-section overlay" id="divisor-cursos" style="background-image: url('https://images.unsplash.com/photo-1536148967839-a47732a39a7b?auto=format&fit=crop&w=1200&q=80'); min-height: 20vh;"></section>
+
+        <section class="cards-section" id="cursos-detalhada">
+            <div class="max-w-6xl mx-auto w-full px-4" style="text-align: left;">
+                <h2 style="display: block; text-align: center;">Ensino Técnico Integrado ao Ensino Médio</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card" style="text-align: left; min-width: 0;">
+                        <h3 class="text-xl font-bold mb-2">Desenvolvimento de Sistemas</h3>
+                        <p class="text-gray-700">Aprenda a criar aplicativos e sistemas web, dominando lógica de programação e novas tecnologias.</p>
+                    </div>
+                    <div class="card" style="text-align: left; min-width: 0;">
+                        <h3 class="text-xl font-bold mb-2">Administração</h3>
+                        <p class="text-gray-700">Conquiste as habilidades para gerenciar negócios, organizar finanças e liderar equipes de sucesso.</p>
+                    </div>
+                    <div class="card" style="text-align: left; min-width: 0;">
+                        <h3 class="text-xl font-bold mb-2">Logística</h3>
+                        <p class="text-gray-700">Entenda a cadeia de suprimentos, otimizando processos de transporte, armazenamento e distribuição.</p>
+                    </div>
+                    <div class="card" style="text-align: left; min-width: 0;">
+                        <h3 class="text-xl font-bold mb-2">Ciências de Dados</h3>
+                        <p class="text-gray-700">Analise grandes volumes de dados para tomar decisões inteligentes e estratégicas em qualquer área.</p>
+                    </div>
+                </div>
+                
+                <h2 style="display: block; text-align: center; margin-top: 48px;">Ensino Médio Regular</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card" style="text-align: left; min-width: 0;">
+                        <h3 class="text-xl font-bold mb-2">Matemática e Física</h3>
+                        <p class="text-gray-700">Aprofunde-se no mundo dos números e nas leis que regem o universo.</p>
+                    </div>
+                    <div class="card" style="text-align: left; min-width: 0;">
+                        <h3 class="text-xl font-bold mb-2">Português e História</h3>
+                        <p class="text-gray-700">Melhore sua comunicação e entenda os fatos que moldaram o nosso mundo.</p>
+                    </div>
+                    <div class="card" style="text-align: left; min-width: 0;">
+                        <h3 class="text-xl font-bold mb-2">Biologia e Geografia</h3>
+                        <p class="text-gray-700">Estude a vida em todas as suas formas e a complexidade do nosso planeta.</p>
+                    </div>
+                    <div class="card" style="text-align: left; min-width: 0;">
+                        <h3 class="text-xl font-bold mb-2">Educação Física</h3>
+                        <p class="text-gray-700">Desenvolva habilidades motoras, trabalho em equipe e uma vida mais saudável.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="biblioteca-section" id="biblioteca-virtual">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2>Biblioteca Virtual: Explore o Conhecimento</h2>
+                <p class="text-lg mb-12 text-gray-700 dark:text-gray-300">
+                    Acesse nosso acervo digital com milhares de títulos. Expanda seus horizontes acadêmicos e técnicos!
+                </p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="biblioteca-card">
+                        <span class="material-icons">code</span>
+                        <h3>Tecnologia e TI</h3>
+                        <p>Desenvolvimento de Sistemas, Programação, Redes e Cyber Segurança.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">analytics</span>
+                        <h3>Negócios e Gestão</h3>
+                        <p>Administração, Marketing, Economia, Finanças e Empreendedorismo.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">science</span>
+                        <h3>Ciências Exatas</h3>
+                        <p>Matemática, Física, Química, Biologia e Engenharia.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">history_toggle_off</span>
+                        <h3>Humanidades</h3>
+                        <p>História, Geografia, Sociologia, Filosofia e Literatura Clássica.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">menu_book</span>
+                        <h3>Línguas e Redação</h3>
+                        <p>Gramática, Redação para ENEM e Vestibulares, Inglês e Espanhol.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">palette</span>
+                        <h3>Artes e Cultura</h3>
+                        <p>História da Arte, Música, Teatro, Design e Mídias Digitais.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">psychology</span>
+                        <h3>Autoajuda e Carreira</h3>
+                        <p>Desenvolvimento Pessoal, Orientação Vocacional e Preparação para Entrevistas.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">health_and_safety</span>
+                        <h3>Saúde e Bem-Estar</h3>
+                        <p>Alimentação, Exercícios Físicos, Primeiros Socorros e Saúde Mental.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="series-section" id="series-disponiveis">
+            <div class="series-container">
+                <h2>Jornada de Aprendizagem: Nossas Séries</h2>
+                <p class="text-lg mb-12 text-gray-700 dark:text-gray-300">
+                    O caminho para o sucesso é construído etapa por etapa. Conheça as fases da educação em nossa escola.
+                </p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="icon-wrapper">
+                            <span class="material-icons">school</span>
+                        </div>
+                        <h3>Ensino Fundamental II (6º ao 9º ano)</h3>
+                        <p>
+                            **Base Sólida:** Transição da infância para a adolescência, focando em pensamento crítico, organização de estudos e aprofundamento das matérias-chave.
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="icon-wrapper">
+                            <span class="material-icons">rocket_launch</span>
+                        </div>
+                        <h3>Ensino Médio (1º ao 3º ano)</h3>
+                        <p>
+                            **Preparação para o Futuro:** Foco em ENEM e Vestibulares, escolha de itinerários formativos (incluindo o Técnico Integrado) e desenvolvimento de autonomia.
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="icon-wrapper">
+                            <span class="material-icons">update</span>
+                        </div>
+                        <h3>EJA (Jovens e Adultos)</h3>
+                        <p>
+                            **Novas Oportunidades:** Flexibilidade para quem busca retomar os estudos ou obter a certificação do Ensino Fundamental e/ou Médio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="series-section" id="ensino">
+            <div class="series-container">
+                <h2>Abordagem Pedagógica 💡</h2>
+                <p class="text-lg mb-12 text-gray-700 dark:text-gray-300">
+                    Nosso método de ensino foca na formação integral, combinando a excelência acadêmica com o desenvolvimento de habilidades socioemocionais.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <div class="biblioteca-card">
+                        <span class="material-icons">diversity_3</span>
+                        <h3>Foco no Protagonismo</h3>
+                        <p>Incentivamos a liderança, a autonomia e a participação ativa dos alunos em projetos e decisões.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">laptop_chromebook</span>
+                        <h3>Tecnologia Integrada</h3>
+                        <p>Uso de laboratórios, Sala do Futuro e recursos digitais para potencializar a aprendizagem.</p>
+                    </div>
+                    <div class="biblioteca-card">
+                        <span class="material-icons">psychology_alt</span>
+                        <h3>Pensamento Crítico</h3>
+                        <p>Estimulamos a análise, o debate e a capacidade de solucionar problemas complexos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="series-section" id="gremio">
+            <div class="series-container" style="max-width: 700px;">
+                <h2 style="border-bottom: 3px solid #ff9900;">Grêmio Estudantil (GE) 🤝</h2>
+                <p class="text-lg mb-12 text-gray-700 dark:text-gray-300">
+                    O Grêmio é a entidade que representa os estudantes da escola. Promove a integração, cultura, esportes e atua como voz dos alunos junto à direção.
+                </p>
+                <div class="grid gap-6">
+                    <div class="biblioteca-card text-left" style="border-left: 5px solid #ff9900; border-top: none; padding: 20px; text-align: left; align-items: flex-start;">
+                        <div class="flex items-center mb-2">
+                            <span class="material-icons mr-3 text-2xl" style="color: #ff9900;">celebration</span>
+                            <h3 class="text-xl font-bold" style="margin: 0; color: var(--color-text-primary);">Eventos e Cultura</h3>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-400" style="margin-left: 40px;">Organização de festas juninas, semanas culturais, mostras de talentos e eventos temáticos durante o ano letivo.</p>
+                    </div>
+                    <div class="biblioteca-card text-left" style="border-left: 5px solid #0055a5; border-top: none; padding: 20px; text-align: left; align-items: flex-start;">
+                         <div class="flex items-center mb-2">
+                            <span class="material-icons mr-3 text-2xl" style="color: #0055a5;">campaign</span>
+                            <h3 class="text-xl font-bold" style="margin: 0; color: var(--color-text-primary);">Voz e Representatividade</h3>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-400" style="margin-left: 40px;">O GE participa das reuniões do Conselho Escolar, levando as necessidades e propostas dos estudantes para a gestão.</p>
+                    </div>
+                    <div class="biblioteca-card text-left" style="border-left: 5px solid #4CAF50; border-top: none; padding: 20px; text-align: left; align-items: flex-start;">
+                        <div class="flex items-center mb-2">
+                            <span class="material-icons mr-3 text-2xl" style="color: #4CAF50;">sports_soccer</span>
+                            <h3 class="text-xl font-bold" style="margin: 0; color: var(--color-text-primary);">Ações Sociais e Esportes</h3>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-400" style="margin-left: 40px;">Organização de campanhas de arrecadação e campeonatos esportivos para promover o bem-estar e a solidariedade na escola.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="series-section" id="calendario-escolar">
+            <div class="series-container">
+                <h2>Calendário Escolar 🗓️</h2>
+                <p class="text-lg mb-12 text-gray-700 dark:text-gray-300">
+                    Acompanhe as datas importantes: provas, feriados, recessos e eventos da nossa escola.
+                </p>
+                <div id="fullcalendar" class="mt-8 p-4 md:p-8 bg-white dark:bg-[#2c2c44] rounded-xl shadow-lg" style="border: 1px solid var(--color-border-card);">
+                    </div>
+            </div>
+        </section>
+
+        <section class="series-section" id="contato">
+            <div class="series-container">
+                <div class="contact-form-card">
+                    <h2 style="border-bottom: 3px solid #ff9900; display: inline-block; margin-bottom: 32px;">Fale Conosco</h2>
+                    <p class="text-lg mb-8 text-gray-700 dark:text-gray-300">
+                        Entre em contato conosco para tirar dúvidas, dar sugestões ou agendar um horário com a direção.
+                    </p>
+                    <form action="#" method="POST">
+                        <input type="text" placeholder="Seu Nome Completo" required>
+                        <input type="email" placeholder="Seu E-mail" required>
+                        <textarea placeholder="Sua Mensagem ou Dúvida" rows="5" required></textarea>
+                        <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+                    </form>
+                    <p class="mt-6 text-sm text-gray-600 dark:text-gray-400">
+                        Ou ligue para: **(11) 2631-2651** | Instagram: **<a href="https://instagram.com/escola.jva" target="_blank" class="text-blue-600 dark:text-yellow-500 hover:underline">@escola.jva</a>**
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2025 EE João Vieira de Almeida | Educação de Qualidade e Inovação.
+        </footer>
+    </div>
+    
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. Alternância de Modo Escuro/Claro ---
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const body = document.body;
+            const icon = darkModeToggle.querySelector('.material-icons');
+
+            // Verifica se o modo escuro estava salvo no localStorage
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                body.classList.add('dark-mode');
+                icon.textContent = 'light_mode';
+            }
+
+            darkModeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                
+                if (body.classList.contains('dark-mode')) {
+                    icon.textContent = 'light_mode';
+                    localStorage.setItem('darkMode', 'enabled');
+                } else {
+                    icon.textContent = 'dark_mode';
+                    localStorage.setItem('darkMode', 'disabled');
+                }
+            });
+
+            // --- 2. Scroll Suave e Realce do Menu Lateral (COM TRANSIÇÃO PROFISSIONAL) ---
+            const navLinks = document.querySelectorAll('.sidebar ul li a');
+            const sections = document.querySelectorAll('.main-content section[id]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+
+                    if (targetSection) {
+                        // Ajuste para o navbar fixo em mobile (900px)
+                        const offset = window.innerWidth < 900 ? 70 : 0; 
+                        
+                        // 1. SCROLL SUAVE
+                        window.scrollTo({
+                            top: targetSection.offsetTop - offset, 
+                            behavior: 'smooth'
+                        });
+
+                        // 2. EFEITO DE TRANSIÇÃO PROFISSIONAL (HIGHLIGHT)
+                        // Usamos setTimeout para garantir que a rolagem suave tenha tempo de iniciar
+                        setTimeout(() => {
+                            // Remover highlight de todas as seções (previne acumulação)
+                            sections.forEach(s => s.classList.remove('highlight-section'));
+                            
+                            // Aplicar highlight à seção alvo
+                            targetSection.classList.add('highlight-section');
+                            
+                            // Remover highlight após o tempo da animação (1500ms = 1.5s)
+                            setTimeout(() => {
+                                targetSection.classList.remove('highlight-section');
+                            }, 1500); 
+                        }, 100); // Pequeno atraso para o browser registrar o scroll
+                    }
+                });
+            });
+
+            // Função para atualizar o link ativo (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 // 30% da seção visível para considerá-la ativa
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove o 'active' de todos os links
+                        document.querySelectorAll('.sidebar ul li').forEach(li => {
+                            li.classList.remove('active');
+                        });
+
+                        // Adiciona o 'active' no link correspondente
+                        const targetId = entry.target.id;
+                        const activeLink = document.querySelector(`.sidebar ul li a[href="#${targetId}"]`);
+                        if (activeLink) {
+                            activeLink.parentNode.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observa cada seção com ID
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // --- 3. Inicialização do FullCalendar ---
+            const calendarEl = document.getElementById('fullcalendar');
+            if (calendarEl) {
+                const calendar = new FullCalendar.Calendar(calendarEl, {
+                    // Configuração básica
+                    initialView: 'dayGridMonth',
+                    locale: 'pt-br',
+                    headerToolbar: {
+                        left: 'prev,next today',
+                        center: 'title',
+                        right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                    },
+                    // Eventos de Exemplo
+                    events: [
+                        { title: 'Início do Ano Letivo', start: '2025-02-03', color: '#0055a5' },
+                        { title: 'Reunião de Pais e Mestres', start: '2025-03-15', color: '#ff9900' },
+                        { title: 'Recesso Escolar', start: '2025-07-01', end: '2025-07-16', color: '#003366' },
+                        { title: 'Feira de Ciências', date: '2025-09-20', color: '#4CAF50' }
+                    ],
+                    // Estilização
+                    eventDisplay: 'block',
+                    editable: false, 
+                    dayMaxEvents: true 
+                });
+                calendar.render();
+            }
+        });
+    </script>
+</body>
+</html>
